@@ -692,3 +692,13 @@ void flJson_UnRef(flJson* j) {
         free(j);
     }   
 }
+
+/**
+ * 增加Json的引用
+ */
+flJson* flJson_Ref(flJson* j) {
+    if (j == NULL) return NULL;
+    j->refCount_++;
+
+    return j;
+}

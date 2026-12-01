@@ -140,6 +140,7 @@ extern void flJsonObjectIter_MoveNext(flJsonObjectIter* joi);
 /* Unref解引Json */
 
 extern void flJson_UnRef(flJson* j);
+extern flJson* flJson_Ref(flJson* j);
 
 /* 字符串 --> Json */
 
