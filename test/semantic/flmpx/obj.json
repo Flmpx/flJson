@@ -1,0 +1,14 @@
+{
+    "longlong": 1324,
+    "double":
+     13.78,
+
+     
+    "string":        
+    "x l\"n   et\nlin  ux\nw  indows\t",
+    "boolean": false   ,
+    "null": null ,
+    
+    
+    "andme":                  "flmpx"
+}

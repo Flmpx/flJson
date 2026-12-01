@@ -40,6 +40,7 @@ target_include_directories(flJson PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/include)
 option(FLJSON_BUILD_TEST "Run flJson Test" OFF)        #总开关
 option(FLJSON_GRAMMAR_TEST "Run GrammarTest" OFF)   
 option(FLJSON_SPEED_TEST "Run SpeedTest" OFF)
+option(FLJSON_SEMANTIC_TEST "Run SemanticTest" OFF)
 
 
 if (FLJSON_BUILD_TEST)         # 开启测试
@@ -53,6 +54,11 @@ if (FLJSON_BUILD_TEST)         # 开启测试
     if (FLJSON_SPEED_TEST)         # 速度测试
         message("FLJSON_SPEED_TEST = ${FLJSON_SPEED_TEST}")
         add_subdirectory(test/speed)
+    endif()
+
+    if (FLJSON_SEMANTIC_TEST)         # 语义测试
+        message("FLJSON_SEMANTIC_TEST = ${FLJSON_SEMANTIC_TEST}")
+        add_subdirectory(test/semantic)
     endif()
 
 endif()

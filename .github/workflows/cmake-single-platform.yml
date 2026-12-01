@@ -45,3 +45,23 @@ jobs:
     - name: Test Json Speed
       working-directory: ${{github.workspace}}/bin
       run: ctest -R flJson_SpeedTest_Exe -V        # 需要展示详情
+
+
+  flJson_SemanticTest:                 # 语义测试
+    name: flJson_SemanticTest
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        submodules: recursive
+
+    - name: Configure CMake
+      run: cmake -B ${{github.workspace}}/bin -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=gcc -DFLJSON_BUILD_TEST=ON -DFLJSON_SEMANTIC_TEST=ON    # BUILD_TEST选项由于开启测试, SEMANTIC_TEST用于开启语义测试
+
+    - name: Build       
+      run: cmake --build ${{github.workspace}}/bin --target flJson_SemanticTest_Exe --config Release
+
+    - name: Test Json Semantic
+      working-directory: ${{github.workspace}}/bin
+      run: ctest -R flJson_SemanticTest_Exe -V        # 需要展示详情
