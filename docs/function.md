@@ -406,13 +406,18 @@ void flJsonObjectIter_MoveNext(flJsonObjectIter* joi);
 <br>
 
 
-## `UnRef` 解引函数
+## 引用计数相关函数
 
 ```c
 /**
  * 对Json进行解引用
  */
 void flJson_UnRef(flJson* j);
+
+/**
+ * 增加Json的引用
+ */
+flJson* flJson_Ref(flJson* j);
 ```
 
 对该Json的内部引用计数减少一次, 如果引用次数变为0, 自动进行释放
