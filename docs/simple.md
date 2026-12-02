@@ -1,9 +1,9 @@
 # flJson库的便捷函数
 
-> 注: 部分函数虽然方便, 但是相关的风险和问题排查难度会增加
+> 注: 该部分函数易用性较好, 但风险和问题排查难度增加
 
 
-## JSON链中节点的获取
+## JSON链中最后一个节点的获取
 
 ```c
 #include <flJsons.h>
@@ -21,16 +21,16 @@ typedef enum flCNT {
 /* Chain Node Type(arr) and Index -- 数组型json节点和index(专用于flJsonChain_Get函数) */
 #define flCNT_ARR_I(idx) flCNT_ARR, (size_t)(idx)
 
-extern flJson* flJsonChain_Get(flJson* j, ...);
+flJson* flJsonChain_Get(flJson* j, ...);
 ```
 
 注意点如下:  
-- 每个json节点都必须在前面先写明类型(`flCNT_ARR` 或 `flCNT_OBJ`), 然后便是 `key` 或者 `index` 了
-- 注意 `index` 必须是 `size_t` 类型, 可以使用 `flCNT_OBJ_K` 或者 `flCNT_ARR_I` 这两个宏来使用该函数, 可以避免这个问题
-- 最终必须使用 `flCNT_END` 来结束, 否则是**未定义行为**
+- 每个JSON节点都必须在前面先写明类型(`flCNT_ARR` 或 `flCNT_OBJ`), 然后便是 `key` 或者 `index` 了
+- 注意 `index` 必须是 `size_t` 类型, 所以必须使用 `(size_t)index` 来进行强转, 但可以借助 `flCNT_OBJ_K` 或者 `flCNT_ARR_I` 这两个宏来使用该函数, 便可避免此问题
+- 必须使用 `flCNT_END` 来结束, 即最后一个参数必须是 `flCNT_END`, 否则是**未定义行为**
 
 
-**使用例子来理解或许是一个更好的选择**   
+**使用一个例子来理解或许是一个更好的选择**   
 
 ```json
 {
@@ -52,11 +52,11 @@ extern flJson* flJsonChain_Get(flJson* j, ...);
 }
 ```
 
-如果要对 `first` 和 `second` 这两个字段的 `numbers` 字段的下标为 `4` 的数字进行比较, 然后打印最大的数字, 若为传统写法会很复杂    
+若对 `first` 和 `second` 两个字段的 `numbers` 字段的下标为 `4` 的值进行比较, 最后打印最大的数字, 传统写法会很复杂, 故看下面的新写法      
 
 <br>
 
-来看新写法的第一种写法:   
+来看新写法的第一种:   
 
 ```c
 void printMax(flJson* root) {
@@ -80,7 +80,7 @@ void printMax(flJson* root) {
 }
 ```
 
-第二种写法(使用 `flCNT_OBJ_K` 和 `flCNT_ARR_I` 这两个宏):   
+第二种(使用 `flCNT_OBJ_K` 和 `flCNT_ARR_I` 这两个宏):   
 
 ```c
 void printMax(flJson* root) {
@@ -104,8 +104,7 @@ void printMax(flJson* root) {
 }
 ```
 
-这种写法是不是比传统的写法要更简洁和清晰呢? 但是代价就是必须按照这个格式写, 很容易出现问题   
-
+> 新写法较传统写法更简洁和清晰, 但代价是格式固定, 且易出错
 
 
 ## Add函数
@@ -119,27 +118,27 @@ void printMax(flJson* root) {
 | `B` | `boolean` |
 
 
-### 向数组中直接插入基础类型的JSON
+### 向数组中直接插入基础类型JSON
 
 ```c
-extern flRet flJsonArray_AddN(flJson* ja, size_t idx);
-extern flRet flJsonArray_AddL(flJson* ja, long long l, size_t idx);
-extern flRet flJsonArray_AddS(flJson* ja, const char* s, size_t idx);
-extern flRet flJsonArray_AddD(flJson* ja, double d, size_t idx);
-extern flRet flJsonArray_AddB(flJson* ja, bool b, size_t idx);
+flRet flJsonArray_AddN(flJson* ja, size_t idx);
+flRet flJsonArray_AddL(flJson* ja, long long l, size_t idx);
+flRet flJsonArray_AddS(flJson* ja, const char* s, size_t idx);
+flRet flJsonArray_AddD(flJson* ja, double d, size_t idx);
+flRet flJsonArray_AddB(flJson* ja, bool b, size_t idx);
 ```
 
-### 向对象中直接插入基础类型的JSON
+### 向对象中直接插入基础类型JSON
 
 ```c
-extern flRet flJsonObject_AddN(flJson* jo, const char* key);
-extern flRet flJsonObject_AddL(flJson* jo, const char* key, long long l);
-extern flRet flJsonObject_AddS(flJson* jo, const char* key, const char* s);
-extern flRet flJsonObject_AddD(flJson* jo, const char* key, double d);
-extern flRet flJsonObject_AddB(flJson* jo, const char* key, bool b);
+flRet flJsonObject_AddN(flJson* jo, const char* key);
+flRet flJsonObject_AddL(flJson* jo, const char* key, long long l);
+flRet flJsonObject_AddS(flJson* jo, const char* key, const char* s);
+flRet flJsonObject_AddD(flJson* jo, const char* key, double d);
+flRet flJsonObject_AddB(flJson* jo, const char* key, bool b);
 ```
 
->  [!Note]
->  使用上面的函数相当于减少了创建基础类型JSON和处理错误的过程  
->  其返回类型与对应的 `Add()` 函数一致  
+>  [!Note]  
+>  使用这些函数等同于减少了创建基础类型JSON和处理错误的过程  
+>  其返回类型与对应的 `Add()` 函数保持一致  
 > 
