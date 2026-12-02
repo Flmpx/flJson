@@ -30,10 +30,10 @@ static inline bool isTooDeep_(int* depth) {
 }
 
 
-/* 将json输出到out中 */
+/* 将JSON输出到 out 中 */
 static flRet flJson_Dump_(hm_str* out, flJson* j, int depth);
 
-/* 将字符串输出到out中 */
+/* 将字符串型JSON输出到 out 中 */
 static flRet dumpStr_(hm_str* out, const char* in) {
     if (hm_str_append_ch(out, '\"') != hm_str_ret_suc) {
         return flRet_Error;
@@ -42,7 +42,7 @@ static flRet dumpStr_(hm_str* out, const char* in) {
     char tmp[3] = "17";
     char ch;
     while (ch = *in) {
-        memset(tmp, 0, sizeof(tmp));        /* 全部置零, 以便通过append函数插入 */
+        memset(tmp, 0, sizeof(tmp));        /* 全部置零, 以便通过 append() 函数插入 */
 
         tmp[0] = '\\';
         switch (ch) {
@@ -76,7 +76,7 @@ static flRet dumpStr_(hm_str* out, const char* in) {
     return flRet_Suc;
 }
 
-/* 将整型json输出到out中 */
+/* 将整型JSON输出到 out 中 */
 static flRet flJsonLL_Dump_(hm_str* out, flJson* jll) {
     char buf[BUF_SIZE_];
     sprintf(buf, "%lld", jll->valLL_);
@@ -89,7 +89,7 @@ static flRet flJsonLL_Dump_(hm_str* out, flJson* jll) {
 }
 
 
-/* 将浮点型json输出到out中 */
+/* 将浮点型JSON输出到 out 中 */
 static flRet flJsonDouble_Dump_(hm_str* out, flJson* jd) {
     char buf[BUF_SIZE_];
     sprintf(buf, "%lf", jd->valDouble_);
@@ -101,17 +101,17 @@ static flRet flJsonDouble_Dump_(hm_str* out, flJson* jd) {
     }
 }
 
-/* 将字符串类型json输出到out中 */
+/* 将字符串型JSON输出到 out 中 */
 static flRet flJsonString_Dump_(hm_str* out, flJson* js) {
     return dumpStr_(out, js->valString_);
 }
 
-/* 将空类型json输出到out中 */
+/* 将空JSON输出到 out 中 */
 static flRet flJsonNull_Dump_(hm_str* out, flJson* jn) {
     return hm_str_append(out, "null", 4) != hm_str_ret_suc ? flRet_Error : flRet_Suc;
 }
 
-/* 将布尔类型json输出到out中 */
+/* 将布尔型JSON输出到 out 中 */
 static flRet flJsonBool_Dump_(hm_str* out, flJson* jb) {
     if (jb->valBool_) {
         return hm_str_append(out, "true", 4) != hm_str_ret_suc ? flRet_Error : flRet_Suc;
@@ -120,7 +120,7 @@ static flRet flJsonBool_Dump_(hm_str* out, flJson* jb) {
     }
 }
 
-/* 将对象输出到out中, json深度++*/
+/* 将对象型JSON输出到 out 中, json 深度++*/
 static flRet flJsonObject_Dump_(hm_str* out, flJson* jo, int depth) {  
     if (isTooDeep_(&depth)) {
         return flRet_Error;
@@ -174,7 +174,7 @@ static flRet flJsonObject_Dump_(hm_str* out, flJson* jo, int depth) {
     return flRet_Suc;
 }
 
-/* 将数组输出到out中, json深度++*/
+/* 将数组型JSON输出到 out 中, json 深度++*/
 static flRet flJsonArray_Dump_(hm_str* out, flJson* ja, int depth) {
     if (isTooDeep_(&depth)) {
         return flRet_Error;
@@ -223,9 +223,9 @@ static flRet flJson_Dump_(hm_str* out, flJson* j, int depth) {
 }
 
 /**
- * 输出Json为字符串
+ * 将JSON树转化为为字符串
  * 
- * @return - 输出异常返回NULL
+ * @return - 异常返回 `NULL`
  */
 char* flJson_Dump(flJson* j) {
     assert(j != NULL);

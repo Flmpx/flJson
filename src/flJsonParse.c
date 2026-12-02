@@ -27,7 +27,7 @@
 /* 递归的深度限制 */
 static const int MAX_RECURSIVE_DEEPTH_ = 256;
 
-/* 当前待解析字符串的状态, tail为尾指针, now为当前指向 */
+/* 当前待解析字符串的状态, tail 为尾指针, now 为当前指向 */
 typedef struct BufStatus_ {
     const char* const tail;
     const char* now;
@@ -64,7 +64,7 @@ static inline int hexToInt_(char ch) {
     return -1;
 }
 
-/* Unicode码点转UTF-8字节序列, 必须保证out字符串开始的时候全为 '\0', 返回写入的字符数 */
+/* Unicode 码点转 UTF-8 字节序列, 必须保证 out 字符串开始的时候全为 '\0', 返回写入的字符数 */
 static inline int codePointToUtf8_(uint32_t cp, char* out) {
     if (cp == 0x0000    ||         // flJson拒绝\u0000
         cp > 0x10FFFF   ||          
@@ -98,7 +98,7 @@ static inline int codePointToUtf8_(uint32_t cp, char* out) {
 
 }
 
-/* 解析字符串中的Unicode码点, 需要保证in全是 '\0', 解析出错返回NULL, 正确就返回in本身 */
+/* 解析字符串中的 Unicode 码点, 需要保证 in 全是 '\0', 解析出错返回 `NULL`, 正确就返回 in 本身 */
 static char* parseUnicode_(BufStatus_* status, char* in) {
     /* 由于是在字符串里面, 不可以跳过空白字符 */
 
@@ -158,7 +158,7 @@ static char* parseUnicode_(BufStatus_* status, char* in) {
     return in;
 }
 
-/* 解析字符串, 异常返回NULL */
+/* 解析字符串型JSON, 异常返回 `NULL` */
 static char* parseStr_(BufStatus_* status) {
     ignoreSpace_(status);
 
@@ -206,12 +206,12 @@ static char* parseStr_(BufStatus_* status) {
                 case '\\':  tmp[0] = '\\'; break;
                 case '/':   tmp[0] = '/' ; break;
                 case 'u':
-                    status_tmp.now--;       // 退回到\, 函数parseUnicode_会检查是否有\u
+                    status_tmp.now--;       // 退回到\, 函数 parseUnicode_() 会检查是否有 \u
                     if (parseUnicode_(&status_tmp, tmp) == NULL) {
                         hm_str_free(&str);
                         return NULL;
                     }
-                    status_tmp.now--;       //由于ParseUnicode_函数会跳到\uxxxx的后面去, 所以要跳回来
+                    status_tmp.now--;       //由于 ParseUnicode_() 函数会跳到 \uxxxx 的后面去, 所以要跳回来
                 break;
                 default:
                     hm_str_free(&str);
@@ -242,7 +242,7 @@ static char* parseStr_(BufStatus_* status) {
     return hm_str_pop(&str);
 }
 
-/* 解析整数, 异常返回NULL */
+/* 解析整型JSON, 异常返回 `NULL` */
 static flJson* flJsonLL_Parse_(BufStatus_* status) {
     ignoreSpace_(status);
 
@@ -251,10 +251,10 @@ static flJson* flJsonLL_Parse_(BufStatus_* status) {
     if (status_tmp.now + 1 > status_tmp.tail) return NULL;
     
     
-    /* 由于strtoll函数没法根据len来解析数字, 故创建小型缓冲区 */
+    /* 由于 strtoll() 函数没法根据 len 来解析数字, 故创建小型缓冲区 */
     const char* tmp = status_tmp.now;
 
-    /* 创建临时char变量来判断 */
+    /* 创建临时 char 变量来判断 */
     char ch = *tmp;     
     while (tmp < status_tmp.tail && 
           ((ch >= '0' && ch <= '9') || ch == '-')) {
@@ -276,7 +276,7 @@ static flJson* flJsonLL_Parse_(BufStatus_* status) {
     if (*now == '-') now++;     // 为负号, 跳过
     if (*now >= '0' && *now <= '9') {
 
-        /* 防止前导0, 比如 `-01`, `001`, `00` */
+        /* 防止前导 0, 比如 `-01`, `001`, `00` */
         if (*now == '0' &&     
            (*(now + 1) >= '0' && *(now + 1) <= '9')) {
             free(start);
@@ -305,7 +305,7 @@ static flJson* flJsonLL_Parse_(BufStatus_* status) {
     return ret;
 }
 
-/* 解析浮点数, 异常返回NULL */
+/* 解析浮点型JSON, 异常返回 `NULL` */
 static flJson* flJsonDouble_Parse_(BufStatus_* status) {
     ignoreSpace_(status);
 
@@ -314,10 +314,10 @@ static flJson* flJsonDouble_Parse_(BufStatus_* status) {
     if (status_tmp.now + 1 > status_tmp.tail) return NULL;
 
 
-    /* 由于strtod函数没法根据len来解析数字, 故创建小型缓冲区 */
+    /* 由于 strtod() 函数没法根据 len 来解析数字, 故创建小型缓冲区 */
     const char* tmp = status_tmp.now;
 
-    /* 创建临时char变量来判断 */
+    /* 创建临时 char 变量来判断 */
     char ch = *tmp;         
     while (tmp < status_tmp.tail && 
           ((ch >= '0' && ch <= '9') || ch == '-' || ch == '+' || ch == 'e' || ch == 'E' || ch == '.')) {
@@ -338,7 +338,7 @@ static flJson* flJsonDouble_Parse_(BufStatus_* status) {
     if (*now == '-') now++;     // 为负号, 跳过
     if (*now >= '0' && *now <= '9') {
 
-        /* 防止前导0, 比如 `-01`, `001`, `00` */
+        /* 防止前导 0, 比如 `-01`, `001`, `00` */
         if (*now == '0' && 
             *(now + 1) >= '0' && *(now + 1) <= '9') {
             free(start);
@@ -351,9 +351,9 @@ static flJson* flJsonDouble_Parse_(BufStatus_* status) {
         return NULL;
     }
 
-    /* 判断.后面必须是数字以及e/E后哦吗必须有至少一个数字(可以有+-) */
+    /* 判断.后面必须是数字以及 e/E 后面必须有至少一个数字(可以有 `+-` ) */
 
-    /* 使用临时char变量来判断 */
+    /* 使用临时 char 变量来判断 */
     ch = *now;
     while (true) {
 
@@ -375,7 +375,7 @@ static flJson* flJsonDouble_Parse_(BufStatus_* status) {
             if (ch == '+' || ch == '-') now++;
 
             ch = *now;
-            /* e/E(+-)后面必须要有数 */
+            /* e/E(+-) 后面必须要有数 */
             if (!(ch >= '0' && ch <= '9')) {
                 free(start);
                 return NULL;
@@ -405,7 +405,7 @@ static flJson* flJsonDouble_Parse_(BufStatus_* status) {
 }
 
 
-/* 解析字符串, 返回flJson, 异常返回NULL */
+/* 解析字符串型JSON, 异常返回 `NULL` */
 static flJson* flJsonString_Parse_(BufStatus_* status) {
     ignoreSpace_(status);  
 
@@ -432,7 +432,7 @@ static flJson* flJsonString_Parse_(BufStatus_* status) {
     return ret;
 }
 
-/* 解析null, 异常返回NULL */
+/* 解析空JSON, 异常返回 `NULL` */
 static flJson* flJsonNull_Parse_(BufStatus_* status) {
     ignoreSpace_(status);
 
@@ -457,7 +457,7 @@ static flJson* flJsonNull_Parse_(BufStatus_* status) {
     return ret;    
 }
 
-/* 解析true, 异常返回NULL */
+/* 解析布尔型JSON(true), 异常返回 `NULL` */
 static flJson* flJsonBoolTrue_Parse_(BufStatus_* status) {
     ignoreSpace_(status);
 
@@ -482,7 +482,7 @@ static flJson* flJsonBoolTrue_Parse_(BufStatus_* status) {
     return ret;  
 }
 
-/* 解析false, 异常返回NULL */
+/* 解析布尔型JSON(false), 异常返回 `NULL` */
 static flJson* flJsonBoolFalse_Parse_(BufStatus_* status) {
     ignoreSpace_(status);
 
@@ -507,7 +507,7 @@ static flJson* flJsonBoolFalse_Parse_(BufStatus_* status) {
     return ret;  
 }
 
-/* 解析Object, 异常返回NULL, json深度++ */
+/* 解析对象型JSON, 异常返回 `NULL`, json 深度++ */
 static flJson* flJsonObject_Parse_(BufStatus_* status, int depth) {
     if (isTooDeep_(&depth)) {
         return NULL;
@@ -533,7 +533,7 @@ static flJson* flJsonObject_Parse_(BufStatus_* status, int depth) {
         return NULL;
     }
     if (*status_tmp.now == '}') {
-        /* 空object */
+        /* 空 object */
         status_tmp.now++;
         status->now = status_tmp.now;
         return obj;
@@ -542,7 +542,7 @@ static flJson* flJsonObject_Parse_(BufStatus_* status, int depth) {
     /* 解析出现了异常 */
     bool flag_err = false;
     do {
-        /* 解析key */
+        /* 解析 key */
         char* key = parseStr_(&status_tmp);
         if (key == NULL) {
             flag_err = true;
@@ -563,7 +563,7 @@ static flJson* flJsonObject_Parse_(BufStatus_* status, int depth) {
         }
         status_tmp.now++;
 
-        /* 解析json */
+        /* 解析 json */
         flJson* j = flJson_Parse_(&status_tmp, depth);
 
         if (j == NULL) {
@@ -588,7 +588,7 @@ static flJson* flJsonObject_Parse_(BufStatus_* status, int depth) {
             flJson_UnRef(obj);
             return NULL;
         }
-    } while (*status_tmp.now == ',' && status_tmp.now++);   // 如果是逗号, 则跳过, 如果不是, 那个statusTmp_.now是不会加的
+    } while (*status_tmp.now == ',' && status_tmp.now++);   // 如果是逗号, 则跳过, 如果不是, 那个 statusTmp_.now 是不会加的
 
 
     if (flag_err || *status_tmp.now != '}') {
@@ -603,7 +603,7 @@ static flJson* flJsonObject_Parse_(BufStatus_* status, int depth) {
     }
 }
 
-/* 解析Array, 异常返回NULL json深度++ */
+/* 解析数组型JSON, 异常返回 `NULL` json 深度++ */
 static flJson* flJsonArray_Parse_(BufStatus_* status, int depth) {
     if (isTooDeep_(&depth)) {
         return NULL;
@@ -629,7 +629,7 @@ static flJson* flJsonArray_Parse_(BufStatus_* status, int depth) {
         return NULL;
     }
     if (*status_tmp.now == ']') {
-        /* 空object */
+        /* 空 array */
         status_tmp.now++;
         status->now = status_tmp.now;
         return arr;
@@ -638,7 +638,7 @@ static flJson* flJsonArray_Parse_(BufStatus_* status, int depth) {
     /* 解析出现了异常 */
     bool flag_err = false;
     do {
-        /* 解析json */
+        /* 解析 json */
         flJson* j = flJson_Parse_(&status_tmp, depth);
         if (j == NULL) {
             flag_err = true;
@@ -660,7 +660,7 @@ static flJson* flJsonArray_Parse_(BufStatus_* status, int depth) {
             flJson_UnRef(arr);
             return NULL;
         }
-    } while (*status_tmp.now == ',' && status_tmp.now++);   // 如果是逗号, 则跳过, 如果不是, 那个statusTmp_.now是不会加的
+    } while (*status_tmp.now == ',' && status_tmp.now++);   // 如果是逗号, 则跳过, 如果不是, 那个 statusTmp_.now 是不会加的
 
     if (flag_err || *status_tmp.now != ']') {
         flJson_UnRef(arr);
@@ -674,7 +674,7 @@ static flJson* flJsonArray_Parse_(BufStatus_* status, int depth) {
     }
 }
 
-/* 解析Json, 异常返回NULL */
+/* 解析JSON, 异常返回 `NULL` */
 static flJson* flJson_Parse_(BufStatus_* status, int depth) {
     ignoreSpace_(status);
 
@@ -685,7 +685,7 @@ static flJson* flJson_Parse_(BufStatus_* status, int depth) {
     char head_ch = *status->now;
 
     switch (head_ch) {
-        case 'n' : return flJsonNull_Parse_         (status);           // None
+        case 'n' : return flJsonNull_Parse_         (status);           // Null
         case 't' : return flJsonBoolTrue_Parse_     (status);           // True
         case 'f' : return flJsonBoolFalse_Parse_    (status);           // False
         case '\"': return flJsonString_Parse_       (status);           // String
@@ -728,9 +728,9 @@ static flJson* flJson_Parse_(BufStatus_* status, int depth) {
 
 
 /**
- * 解析字符串为Json
+ * 解析字符串并将其转化为JSON树
  * 
- * @return - 解析出错返回NULL
+ * @return - 若解析出错, 返回 `NULL`
  */
 flJson* flJson_Parse(const char* str) {
     assert(str != NULL);
@@ -755,9 +755,9 @@ flJson* flJson_Parse(const char* str) {
 }
 
 /**
- * 解析指定长度的字符串为Json
+ * 解析指定长度字符串并将其转化为JSON树
  * 
- * @return - 解析出错返回NULL
+ * @return - 若解析出错, 返回 `NULL`
  */
 flJson* flJson_ParseWithLength(const char* str, size_t len) {
     assert(str != NULL);

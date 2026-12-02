@@ -16,7 +16,7 @@
 
 
 
-/* 对字符串进行hash */
+/* 对字符串进行 hash */
 static inline size_t hashString_(const char* str) {
     size_t res = 5381;
     int c;
@@ -27,7 +27,7 @@ static inline size_t hashString_(const char* str) {
     return res;
 }
 
-/* 将Object的内部信息 --> hm_map */
+/* 将 Object 的内部信息 --> hm_map */
 static inline void flObjectTohm_map_(flJson* jo, hm_map* m) {
     m->buckets = (hm_map_entry*)jo->valObject_.entrys_;
     m->buckets_status = (hm_map_entry_status*)jo->valObject_.status_;
@@ -39,7 +39,7 @@ static inline void flObjectTohm_map_(flJson* jo, hm_map* m) {
     m->size = jo->valObject_.size_;
 }
 
-/* 将hm_map的内部信息 --> Object */
+/* 将 hm_map 的内部信息 --> Object */
 static inline void hm_mapToflObject_(hm_map* m, flJson* jo) {
     jo->valObject_.cap_ = m->len;
     jo->valObject_.size_ = m->size;
@@ -47,7 +47,7 @@ static inline void hm_mapToflObject_(hm_map* m, flJson* jo) {
     jo->valObject_.status_ = (int*)m->buckets_status;
 }
 
-/* 将Array的内部信息 --> hm_arr */
+/* 将 Array 的内部信息 --> hm_arr */
 static inline void flArrayTohm_arr_(flJson* ja, hm_arr* a) {
     a->capacity = ja->valArray_.cap_;
     a->dynamic_grow = true;
@@ -56,14 +56,14 @@ static inline void flArrayTohm_arr_(flJson* ja, hm_arr* a) {
     a->vals = (void**)ja->valArray_.array_;
 }
 
-/* 将hm_arr的内部信息 --> Array */
+/* 将 hm_arr 的内部信息 --> Array */
 static inline void hm_arrToflArray_(hm_arr* a, flJson* ja) {
     ja->valArray_.array_ = a->vals;
     ja->valArray_.cap_ = a->capacity;
     ja->valArray_.size_ = a->size;
 }
 
-/* 将ObjectIter中的内部信息 --> hm_arr_iter */
+/* 将 ObjectIter 中的内部信息 --> hm_arr_iter */
 static inline void flObjectIterTohm_map_iter_(flJsonObjectIter* joi, hm_map_iter* mi) {
     mi->buckets = joi->entrys_;
     mi->buckets_status = (hm_map_entry_status*)joi->status_;
@@ -71,7 +71,7 @@ static inline void flObjectIterTohm_map_iter_(flJsonObjectIter* joi, hm_map_iter
     mi->len = joi->cap_;
 }
 
-/* 将hm_arr_iter中的内部信息 --> ObjectIter */
+/* 将 hm_arr_iter 中的内部信息 --> ObjectIter */
 static inline void hm_map_iterToflObjectIter_(hm_map_iter* mi, flJsonObjectIter* joi) {
     joi->entrys_ = (void*)mi->buckets;
     joi->status_ = (int*)mi->buckets_status;
@@ -82,9 +82,9 @@ static inline void hm_map_iterToflObjectIter_(hm_map_iter* mi, flJsonObjectIter*
 
 
 /**
- * 检测Json的类型
+ * 检测JSON的类型
  * 
- * @return - 如果类型不匹配, 返回false
+ * @return - 若类型不匹配, 返回 false
  */
 bool flJson_CheckType(flJson* j, flJsonType type) {
     assert(j != NULL);
@@ -94,9 +94,9 @@ bool flJson_CheckType(flJson* j, flJsonType type) {
 
 
 /**
- * 创建Null类型的Json
+ * 创建空JSON
  * 
- * @return - 如果创建失败, 返回NULL
+ * @return - 若创建失败, 返回 `NULL`
  */
 flJson* flJsonNull_New() {
     flJson* ret = (flJson*)malloc(sizeof(flJson));
@@ -112,9 +112,9 @@ flJson* flJsonNull_New() {
 
 
 /**
- * 创建LL类型的Json
+ * 创建整型JSON
  * 
- * @return - 如果创建失败, 返回NULL
+ * @return - 若创建失败, 返回 `NULL`
  */
 flJson* flJsonLL_New(long long ll) {
     flJson* ret = (flJson*)malloc(sizeof(flJson));
@@ -130,9 +130,9 @@ flJson* flJsonLL_New(long long ll) {
 }
 
 /**
- * 获取LL型Json的内部数据
+ * 获取整型JSON的内部数据指针
  * 
- * @return - 如果类型错误返回NULL
+ * @return - 若类型错误, 返回 `NULL`
  */
 long long* flJsonLL_Get(flJson* jll) {
     assert(jll != NULL);
@@ -146,9 +146,9 @@ long long* flJsonLL_Get(flJson* jll) {
 
 
 /**
- * 创建Double类型的Json
+ * 创建浮点型JSON
  * 
- * @return - 如果创建失败, 返回NULL
+ * @return - 若创建失败, 返回 `NULL`
  */
 flJson* flJsonDouble_New(double d) {
     flJson* ret = (flJson*)malloc(sizeof(flJson));
@@ -164,9 +164,9 @@ flJson* flJsonDouble_New(double d) {
 }
 
 /**
- * 获取Double型Json的内部数据
+ * 获取浮点型JSON的内部数据指针
  * 
- * @return - 如果类型错误返回NULL
+ * @return - 若类型错误, 返回 `NULL`
  */
 double* flJsonDouble_Get(flJson* jd) {
     assert(jd != NULL);
@@ -180,11 +180,11 @@ double* flJsonDouble_Get(flJson* jd) {
 
 
 /**
- * 创建String类型的Json
+ * 创建字符串型JSON
  * 
- * @note - 字符串会深拷贝
+ * @note - 该函数对传入字符串进行深拷贝
  * 
- * @return - 如果创建失败, 返回NULL
+ * @return - 若创建失败, 返回 `NULL`
  */
 flJson* flJsonString_New(const char* s) {
     assert(s != NULL);
@@ -208,9 +208,9 @@ flJson* flJsonString_New(const char* s) {
 }
 
 /**
- * 获取String型Json的内部数据
+ * 获取字符串型JSON的内部数据
  * 
- * @return - 如果类型错误返回NULL
+ * @return - 若类型错误, 返回 `NULL`
  */
 char* flJsonString_Get(flJson* js) {
     assert(js != NULL);
@@ -224,9 +224,9 @@ char* flJsonString_Get(flJson* js) {
 
 
 /**
- * 创建Bool类型的Json
+ * 创建布尔型JSON
  * 
- * @return - 如果创建失败, 返回NULL
+ * @return - 若创建失败, 返回 `NULL`
  */
 flJson* flJsonBool_New(bool b) {
     flJson* ret = (flJson*)malloc(sizeof(flJson));
@@ -242,9 +242,9 @@ flJson* flJsonBool_New(bool b) {
 }
 
 /**
- * 获取Bool型Json的内部数据
+ * 获取布尔型JSON的内部数据指针
  * 
- * @return - 如果类型错误返回NULL
+ * @return - 若类型错误, 返回 `NULL`
  */
 bool* flJsonBool_Get(flJson* jb) {
     assert(jb != NULL);
@@ -258,9 +258,9 @@ bool* flJsonBool_Get(flJson* jb) {
 
 
 /**
- * 创建Array类型的Json
+ * 创建数组型JSON
  * 
- * @return - 如果创建失败, 返回NULL
+ * @return - 若创建失败, 返回 `NULL`
  */
 flJson* flJsonArray_New() {
     flJson* ret = (flJson*)malloc(sizeof(flJson));
@@ -279,9 +279,9 @@ flJson* flJsonArray_New() {
 }
 
 /**
- * 获取Array类型Json的大小
+ * 获取数组型JSON的元素个数
  * 
- * @return - 如果类型不对, 返回0
+ * @return - 若类型不对, 返回 0
  */
 size_t flJsonArray_Size(flJson* ja) {
     assert(ja != NULL);
@@ -294,15 +294,15 @@ size_t flJsonArray_Size(flJson* ja) {
 }
 
 /**
- * 在数组指定位置指定位置插入flJson
+ * 在数组指定位置插入JSON
  * 
- * @note - 如果待插入的位置大于数组的大小, 函数将自动校正为插入至尾部
+ * @note - 若待插入的位置大于数组的大小, 函数会将JSON插入数组尾部
  * 
- * @return - 如果插入成功, 返回flRet_Suc  
- * @return - 如果插入失败, 返回flRet_Error  
- * @return - 如果类型不对, 返回flRet_Warn  
+ * @return - 若插入成功, 返回 `flRet_Suc`  
+ * @return - 若插入失败, 返回 `flRet_Error`  
+ * @return - 若类型不对, 返回 `flRet_Warn`  
  * 
- * @warning - 不可以将上级Json插入到下级Json中
+ * @warning - 不可以将上级JSON插入到下级JSON中
  */
 flRet flJsonArray_Add(flJson* ja, flJson* j, size_t idx) {
     assert(ja != NULL);
@@ -331,11 +331,11 @@ flRet flJsonArray_Add(flJson* ja, flJson* j, size_t idx) {
 }
 
 /**
- * 删除指定下标的flJson
+ * 删除数组型JSON指定下标的JSON
  * 
- * @return - 如果删除成功, 返回flRet_Suc
- * @return - 如果下标不合法, 返回flRet_None
- * @return - 如果类型不对, 返回flRet_Warn
+ * @return - 若删除成功, 返回 `flRet_Suc`
+ * @return - 若下标不合法, 返回 `flRet_None`
+ * @return - 若类型不对, 返回 `flRet_Warn`
  */
 flRet flJsonArray_Del(flJson* ja, size_t idx) {
     assert(ja != NULL);
@@ -359,12 +359,12 @@ flRet flJsonArray_Del(flJson* ja, size_t idx) {
 }
 
 /**
- * 获取指定位置的flJson
+ * 获取数组型JSON指定位置的JSON
  * 
- * @note - 不增加返回的Json节点的引用计数
+ * @note - 返回的JSON不增加引用次数
  * 
- * @return - 如果下标不合法, 返回NULL
- * @return - 如果类型不对, 返回NULL
+ * @return - 若下标不合法, 返回 `NULL`
+ * @return - 若类型不对, 返回 `NULL`
  */
 flJson* flJsonArray_Get(flJson* ja, size_t idx) {
     assert(ja != NULL);
@@ -386,7 +386,7 @@ flJson* flJsonArray_Get(flJson* ja, size_t idx) {
 }
 
 /**
- * 初始化数组型Json迭代器
+ * 初始化数组型JSON迭代器
  */
 void flJsonArrayIter_Init(flJsonArrayIter* jai, flJson* ja) {
     assert(jai != NULL);
@@ -398,7 +398,7 @@ void flJsonArrayIter_Init(flJsonArrayIter* jai, flJson* ja) {
 }
 
 /**
- * 数组迭代器当前指向是否有效
+ * 数组型JSON迭代器的当前指向是否有效
  */
 bool flJsonArrayIter_HasCur(flJsonArrayIter* jai) {
     assert(jai != NULL);
@@ -407,11 +407,11 @@ bool flJsonArrayIter_HasCur(flJsonArrayIter* jai) {
 } 
 
 /**
- * 获取当前数组迭代器所指向的Json
+ * 获取当前数组型JSON迭代器所指向的JSON
  * 
- * @note - 返回的Json不增加引用次数
+ * @note - 返回的JSON不增加引用次数
  * 
- * @return - 如果当前指向无效, 返回NULL
+ * @return - 若当前指向无效, 返回 `NULL`
  */
 flJson* flJsonArrayIter_Cur(flJsonArrayIter* jai) {
     assert(jai != NULL);
@@ -424,7 +424,7 @@ flJson* flJsonArrayIter_Cur(flJsonArrayIter* jai) {
 }
 
 /**
- * 将数组迭代器指向移动到下一个位置
+ * 将数组型JSON迭代器的指向移至下一个位置
  */
 void flJsonArrayIter_MoveNext(flJsonArrayIter* jai) {
     assert(jai != NULL);
@@ -436,9 +436,9 @@ void flJsonArrayIter_MoveNext(flJsonArrayIter* jai) {
 
 
 /**
- * 创建Object类型的Json
+ * 创建对象型JSON
  * 
- * @return - 如果创建失败, 返回NULL
+ * @return - 若创建失败, 返回 `NULL`
  */
 flJson* flJsonObject_New() {
     flJson* ret = (flJson*)malloc(sizeof(flJson));
@@ -458,9 +458,9 @@ flJson* flJsonObject_New() {
 }
 
 /**
- * 获取Object类型Json的大小
+ * 获取对象型JSON的元素个数
  * 
- * @return - 如果类型不对, 返回0
+ * @return - 若类型不对, 返回 0
  */
 size_t flJsonObject_Size(flJson* jo) {
     assert(jo != NULL);
@@ -473,16 +473,16 @@ size_t flJsonObject_Size(flJson* jo) {
 } 
 
 /**
- * 添加条目(key和flJson)到对象中
+ * 添加条目(key和JSON)到对象型JSON中
  * 
- * @note - 如果有重复键, 该函数直接替换掉flJson
- * @note - 如果既是重复键, 同时插入的flJson的地址也和内部一样, 那这个函数等于什么也没做
+ * @note - 若有重复键, 该函数直接替换掉原有JSON
+ * @note - 若既是重复键, 同时插入的JSON节点的地址和内部一致, 该函数等同于什么也没做
  * 
- * @return - 如果插入成功, 返回flRet_Suc
- * @return - 如果插入失败, 返回flRet_Error
- * @return - 如果类型不对, 返回flRet_Warn
+ * @return - 若插入成功, 返回 `flRet_Suc`
+ * @return - 若插入失败, 返回 `flRet_Error`
+ * @return - 若类型不对, 返回 `flRet_Warn`
  * 
- * @warning - 不可以将上级Json插入到下级Json中
+ * @warning - 不可以将上级JSON插入到下级JSON中
  */
 flRet flJsonObject_Add(flJson* jo, const char* key, flJson* j) {
     assert(jo != NULL);
@@ -512,7 +512,7 @@ flRet flJsonObject_Add(flJson* jo, const char* key, flJson* j) {
         free(new_s);
 
         if (j != tmp->val) {
-            /* 如果插入的不是相同的才更新 */
+            /* 只有插入的不是相同的才更新 */
             flJson_UnRef(tmp->val); // 删掉旧的
 
             tmp->val = j;
@@ -529,11 +529,11 @@ flRet flJsonObject_Add(flJson* jo, const char* key, flJson* j) {
 }
 
 /**
- * 删除对象中的条目(key和flJson)
+ * 删除对象型JSON中的条目(key和JSON)
  * 
- * @return - 如果删除成功, 返回flRet_Suc
- * @return - 如果键不存在, 返回flRet_None
- * @return - 如果类型不对, 返回flRet_Warn
+ * @return - 若删除成功, 返回 `flRet_Suc`
+ * @return - 若键不存在, 返回 `flRet_None`
+ * @return - 若类型不对, 返回 `flRet_Warn`
  */
 flRet flJsonObject_Del(flJson* jo, const char* key) {
     assert(jo != NULL);
@@ -556,12 +556,12 @@ flRet flJsonObject_Del(flJson* jo, const char* key) {
 }
 
 /**
- * 获取对象中的指定键对应的flJson
+ * 获取对象型JSON中的指定键的JSON
  * 
- * @note - 不增加返回的Json节点的引用计数
+ * @note - 返回的JSON不增加引用次数
  * 
- * @return - 如果键不存在, 返回NULL
- * @return - 如果类型不对, 返回NULL
+ * @return - 若键不存在, 返回 `NULL`
+ * @return - 若类型不对, 返回 `NULL`
  */
 flJson* flJsonObject_Get(flJson* jo, const char* key) {
     assert(jo != NULL);
@@ -584,7 +584,7 @@ flJson* flJsonObject_Get(flJson* jo, const char* key) {
 }
 
 /**
- * 初始化对象的迭代器
+ * 初始化对象型JSON迭代器
  */
 void flJsonObjectIter_Init(flJsonObjectIter* joi, flJson* jo) {
     assert(joi != NULL);
@@ -597,12 +597,12 @@ void flJsonObjectIter_Init(flJsonObjectIter* joi, flJson* jo) {
 }
 
 /**
- * 对象迭代器当前指向是否有效
+ * 对象型JSON迭代器的当前指向是否有效
  */
 bool flJsonObjectIter_HasCur(flJsonObjectIter* joi) {
     assert(joi != NULL);
 
-    /* 由于hashTable不支持随机访问, 所有不能简单的判断当前指向是否有效 */
+    /* 由于 hashTable 不支持随机访问, 所有不能简单的判断当前指向是否有效 */
 
     hm_map_iter it;
     flObjectIterTohm_map_iter_(joi, &it);
@@ -613,11 +613,11 @@ bool flJsonObjectIter_HasCur(flJsonObjectIter* joi) {
 }
 
 /**
- * 获取当前对象迭代器所指向条目的Json
+ * 获取当前对象型JSON迭代器所指向的条目的JSON
  * 
- * @note - 返回的Json不增加引用次数
+ * @note - 返回的JSON不增加引用次数
  * 
- * @return - 如果当前指向无效, 返回NULL
+ * @return - 若当前指向无效, 返回 `NULL`
  */
 flJson* flJsonObjectIter_CurVal(flJsonObjectIter* joi) {
     assert(joi != NULL);
@@ -631,9 +631,9 @@ flJson* flJsonObjectIter_CurVal(flJsonObjectIter* joi) {
 }
 
 /**
- * 获取当前对象迭代器所指向条目的key
+ * 获取当前对象型JSON迭代器所指向的条目的key
  * 
- * @return - 如果当前指向无效, 返回NULL
+ * @return - 若当前指向无效, 返回 `NULL`
  */
 const char* flJsonObjectIter_CurKey(flJsonObjectIter* joi) {
     assert(joi != NULL);
@@ -647,7 +647,7 @@ const char* flJsonObjectIter_CurKey(flJsonObjectIter* joi) {
 }
 
 /**
- * 将对象迭代器指向移动到下一个位置
+ * 将对象型JSON迭代器的指向移至下一个位置
  */
 void flJsonObjectIter_MoveNext(flJsonObjectIter* joi) {
     assert(joi != NULL);
@@ -658,7 +658,7 @@ void flJsonObjectIter_MoveNext(flJsonObjectIter* joi) {
     hm_map_iterToflObjectIter_(&it, joi);
 }
 
-/* 释放掉Json中的Array, 等于直接调用hm_arr_free函数 */
+/* 释放数组型JSON, 等同于直接调用 `hm_arr_free()` */
 static inline void flArray_Free_(flJson* ja) {
     hm_arr arr;
     flArrayTohm_arr_(ja, &arr);
@@ -666,7 +666,7 @@ static inline void flArray_Free_(flJson* ja) {
     hm_arr_free(&arr);
 }
 
-/* 释放掉Json中的Object, 等于直接调用hm_map_free函数 */
+/* 释放对象型JSON, 等同于直接调用 `hm_map_free()` */
 static inline void flObject_Free_(flJson* jo) {
     hm_map map;
     flObjectTohm_map_(jo, &map);
@@ -675,7 +675,7 @@ static inline void flObject_Free_(flJson* jo) {
 }
 
 /**
- * 对Json进行解引用
+ * 减少JSON节点的引用
  */
 void flJson_UnRef(flJson* j) {
     if (j == NULL || j->refCount_ == 0) return;
@@ -683,7 +683,7 @@ void flJson_UnRef(flJson* j) {
     j->refCount_--;
 
     if (j->refCount_ == 0) {
-        /* 只有string, object, array特殊处理 */
+        /* 仅 string, object, array 需特殊处理 */
         switch (j->type_) {
             case flJsonTypeString: free(j->valString_);             break;
             case flJsonTypeObject: flObject_Free_(j);                break;
@@ -694,7 +694,7 @@ void flJson_UnRef(flJson* j) {
 }
 
 /**
- * 增加Json的引用
+ * 增加JSON节点的引用
  */
 flJson* flJson_Ref(flJson* j) {
     if (j == NULL) return NULL;

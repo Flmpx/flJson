@@ -18,18 +18,18 @@
 
 
 
-/* Json的类型(总共七种) */
+/* JSON的类型(共七种) */
 typedef enum flJsonType {
     flJsonTypeLL            = 1L << 0,          // 整型
     flJsonTypeDouble        = 1L << 1,          // 浮点型
     flJsonTypeString        = 1L << 2,          // 字符串型
     flJsonTypeNull          = 1L << 3,          // 空
     flJsonTypeBool          = 1L << 4,          // 布尔型
-    flJsonTypeObject        = 1L << 5,          // 对象
-    flJsonTypeArray         = 1L << 6           // 数组
+    flJsonTypeObject        = 1L << 5,          // 对象型
+    flJsonTypeArray         = 1L << 6           // 数组型
 } flJsonType;
 
-/* 全局函数返回状态码 */
+/* 部分函数的返回值 */
 typedef enum flRet {
     flRet_Suc,                  // 成功操作, 比如插入成功
     flRet_Error,                // 重大错误, 比如无法分配内存
@@ -37,24 +37,24 @@ typedef enum flRet {
     flRet_None,                 // 操作无效, 比如删除不存在的键
 } flRet;
 
-/* Json本体 */
+/* JSON本体 */
 typedef struct flJson {
     flJsonType type_;        // json的类型标志
     union {
         long long valLL_;  
         double valDouble_;
-        char* valString_;    // 字符串时传入的时候会自动生成副本
+        char* valString_;    // 字符串传入时会自动生成副本
         bool valBool_;
 
-        /* Json数组 */
+        /* 数组型 */
         struct {
-            /* 只要记录这些的内存地址就行了, hmfocx会自行处理 */
+            /* 只需记录各字段的指针即可, hmfocx库会自行处理其他内容 */
             void** array_;      
             size_t size_;
             size_t cap_;
         } valArray_;
 
-        /* Json对象 */
+        /* 对象型 */
         struct {    
             void* entrys_;
             int* status_;
@@ -62,10 +62,10 @@ typedef struct flJson {
             size_t cap_;
         } valObject_;
     };
-    size_t refCount_;         // 引用计数, 当为0时即是释放内存时机
+    size_t refCount_;         // 引用计数, 为 0 时即是释放内存时机
 } flJson;
 
-/* 对象迭代器 */
+/* 对象型JSON迭代器 */
 typedef struct flJsonObjectIter {
     void* entrys_;
     int* status_;
@@ -73,7 +73,7 @@ typedef struct flJsonObjectIter {
     size_t idx_;
 } flJsonObjectIter;
 
-/* 数组迭代器 */
+/* 数组型JSON迭代器 */
 typedef struct flJsonArrayIter {
     void** array_;
     size_t size_;
@@ -82,35 +82,35 @@ typedef struct flJsonArrayIter {
 
 
 
-/* Json类型的判断 */
+/* JSON类型的判断 */
 
 extern bool flJson_CheckType(flJson* j, flJsonType type);
 
-/* JsonNull类型的操作 */
+/* 空JSON的相关操作函数 */
 
 extern flJson* flJsonNull_New();
 
-/* JsonLL的操作 */
+/* 整型JSON的相关操作函数 */
 
 extern flJson* flJsonLL_New(long long ll);
 extern long long* flJsonLL_Get(flJson* jll);
 
-/* JsonDouble的操作 */
+/* 浮点型JSON的相关操作函数 */
 
 extern flJson* flJsonDouble_New(double d);
 extern double* flJsonDouble_Get(flJson* jd);
 
-/* JsonBool的操作 */
+/* 布尔型JSON的相关操作函数 */
 
 extern flJson* flJsonBool_New(bool b);
 extern bool* flJsonBool_Get(flJson* jb);
 
-/* JsonString的操作 */
+/* 字符串型JSON的相关操作函数 */
 
 extern flJson* flJsonString_New(const char* s);
 extern char* flJsonString_Get(flJson* js);
 
-/* JsonArray的操作 */
+/* 数组型JSON的相关操作函数 */
 
 extern flJson* flJsonArray_New();
 extern size_t flJsonArray_Size(flJson* ja);
@@ -123,7 +123,7 @@ extern bool flJsonArrayIter_HasCur(flJsonArrayIter* jai);
 extern flJson* flJsonArrayIter_Cur(flJsonArrayIter* jai);
 extern void flJsonArrayIter_MoveNext(flJsonArrayIter* jai);
 
-/* JsonObject的操作 */
+/* 对象型JSON的相关操作函数 */
 
 extern flJson* flJsonObject_New();
 extern size_t flJsonObject_Size(flJson* jo);
@@ -137,17 +137,17 @@ extern flJson* flJsonObjectIter_CurVal(flJsonObjectIter* joi);
 extern const char* flJsonObjectIter_CurKey(flJsonObjectIter* joi);
 extern void flJsonObjectIter_MoveNext(flJsonObjectIter* joi);
 
-/* Unref解引Json */
+/* 增加/减少JSON节点的引用 */
 
 extern void flJson_UnRef(flJson* j);
 extern flJson* flJson_Ref(flJson* j);
 
-/* 字符串 --> Json */
+/* 字符串 --> JSON树 */
 
 extern flJson* flJson_Parse(const char* str);
 extern flJson* flJson_ParseWithLength(const char* str, size_t len);
 
-/* Json --> 字符串 */
+/* JSON树 --> 字符串 */
 
 extern char* flJson_Dump(flJson* j);
 

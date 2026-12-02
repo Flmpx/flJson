@@ -2,9 +2,9 @@
 #include <stdarg.h>
 
 /**
- * 获取Json链的中一个节点
+ * 获取JSON链的中最后一个节点
  * 
- * @note - 每个json节点都需要在前面先写明类型(`flCNT_ARR` 或 `flCNT_OBJ`), 然后便是 `key` 或者 `index` 了  
+ * @note - 每个JSON节点都需要在前面先写明类型(`flCNT_ARR` 或 `flCNT_OBJ`), 然后便是 `key` 或者 `index` 了  
  * @note - 注意 `index` 必须是 `size_t` 类型, 可以使用 `flCNT_OBJ_K` 或者 `flCNT_ARR_I` 宏来进行, 可以避免这个问题
  * @note - 最终必须使用 `flCNT_END` 来结束, 否则是 `未定义行为`
  * 
@@ -42,9 +42,9 @@ flJson* flJsonChain_Get(flJson* j, ...) {
 
 
 /**
- * 在数组指定位置指定位置插入null类型JSON
+ * 在数组指定位置插入空JSON
  * 
- * @note - 其他内容和 `flJsonArray_Add()` 一致
+ * @note - 其他内容与 `flJsonArray_Add()` 保持一致
  */
 flRet flJsonArray_AddN(flJson* ja, size_t idx) {
     flJson* j = flJsonNull_New();
@@ -60,9 +60,9 @@ flRet flJsonArray_AddN(flJson* ja, size_t idx) {
 }
 
 /**
- * 在数组指定位置指定位置插入整型JSON
+ * 在数组指定位置插入整型JSON
  * 
- * @note - 其他内容和 `flJsonArray_Add()` 一致
+ * @note - 其他内容与 `flJsonArray_Add()` 保持一致
  */
 flRet flJsonArray_AddL(flJson* ja, long long l, size_t idx) {
     flJson* j = flJsonLL_New(l);
@@ -78,9 +78,9 @@ flRet flJsonArray_AddL(flJson* ja, long long l, size_t idx) {
 }
 
 /**
- * 在数组指定位置指定位置插入字符串类型JSON
+ * 在数组指定位置插入字符串型JSON
  * 
- * @note - 其他内容和 `flJsonArray_Add()` 一致
+ * @note - 其他内容与 `flJsonArray_Add()` 保持一致
  */
 flRet flJsonArray_AddS(flJson* ja, const char* s, size_t idx) {
     flJson* j = flJsonString_New(s);
@@ -96,9 +96,9 @@ flRet flJsonArray_AddS(flJson* ja, const char* s, size_t idx) {
 }
 
 /**
- * 在数组指定位置指定位置插入浮点数型JSON
+ * 在数组指定位置插入浮点型JSON
  * 
- * @note - 其他内容和 `flJsonArray_Add()` 一致
+ * @note - 其他内容与 `flJsonArray_Add()` 保持一致
  */
 flRet flJsonArray_AddD(flJson* ja, double d, size_t idx) {
     flJson* j = flJsonDouble_New(d);
@@ -114,9 +114,9 @@ flRet flJsonArray_AddD(flJson* ja, double d, size_t idx) {
 }
 
 /**
- * 在数组指定位置指定位置插入布尔类型JSON
+ * 在数组指定位置插入布尔型JSON
  * 
- * @note - 其他内容和 `flJsonArray_Add()` 一致
+ * @note - 其他内容与 `flJsonArray_Add()` 保持一致
  */
 flRet flJsonArray_AddB(flJson* ja, bool b, size_t idx) {
     flJson* j = flJsonBool_New(b);
@@ -133,9 +133,9 @@ flRet flJsonArray_AddB(flJson* ja, bool b, size_t idx) {
 
 
 /**
- * 添加条目(key和null类型JSON)到对象中
+ * 添加条目(key和空JSON)到对象中
  * 
- * @note - 其他内容和 `flJsonObject_Add()` 一致
+ * @note - 其他内容与 `flJsonObject_Add()` 保持一致
  */
 flRet flJsonObject_AddN(flJson* jo, const char* key) {
     flJson* j = flJsonNull_New();
@@ -153,7 +153,7 @@ flRet flJsonObject_AddN(flJson* jo, const char* key) {
 /**
  * 添加条目(key和整型JSON)到对象中
  * 
- * @note - 其他内容和 `flJsonObject_Add()` 一致
+ * @note - 其他内容与 `flJsonObject_Add()` 保持一致
  */
 flRet flJsonObject_AddL(flJson* jo, const char* key, long long l) {
     flJson* j = flJsonLL_New(l);
@@ -169,9 +169,9 @@ flRet flJsonObject_AddL(flJson* jo, const char* key, long long l) {
 }
 
 /**
- * 添加条目(key和字符串类型JSON)到对象中
+ * 添加条目(key和字符串型JSON)到对象中
  * 
- * @note - 其他内容和 `flJsonObject_Add()` 一致
+ * @note - 其他内容与 `flJsonObject_Add()` 保持一致
  */
 flRet flJsonObject_AddS(flJson* jo, const char* key, const char* s) {
     flJson* j = flJsonString_New(s);
@@ -187,9 +187,9 @@ flRet flJsonObject_AddS(flJson* jo, const char* key, const char* s) {
 }
 
 /**
- * 添加条目(key和浮点数型JSON)到对象中
+ * 添加条目(key和浮点型JSON)到对象中
  * 
- * @note - 其他内容和 `flJsonObject_Add()` 一致
+ * @note - 其他内容与 `flJsonObject_Add()` 保持一致
  */
 flRet flJsonObject_AddD(flJson* jo, const char* key, double d) {
     flJson* j = flJsonDouble_New(d);
@@ -205,9 +205,9 @@ flRet flJsonObject_AddD(flJson* jo, const char* key, double d) {
 }
 
 /**
- * 添加条目(key和布尔类型JSON)到对象中
+ * 添加条目(key和布尔型JSON)到对象中
  * 
- * @note - 其他内容和 `flJsonObject_Add()` 一致
+ * @note - 其他内容与 `flJsonObject_Add()` 保持一致
  */
 flRet flJsonObject_AddB(flJson* jo, const char* key, bool b) {
     flJson* j = flJsonBool_New(b);

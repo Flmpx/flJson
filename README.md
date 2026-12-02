@@ -1,40 +1,42 @@
 # flJson
-这是一个基于我自己写的[hmfocx](https://github.com/Flmpx/hmfocx)库来写的一个可以解析Json文本的工具库  
+> 该项目基于 [hmfocx](https://github.com/Flmpx/hmfocx) 库的用于解析JSON文本的一个库  
 
 
 ## 快速开始
-由于此项目具备依赖, 所以先[通过CMake来获取](#构建)后才能使用该库  
+由于此项目具备依赖, 所以先 [通过CMake来获取](#构建) 后方可使用该库  
   
 配置好CMake之后复制如下代码到一个C/C++文件中  
 
 ```c
+#include <stdio.h>
+
 #if defined(__cplusplus) 
     extern "C" {
         #include <flJson.h>
+        #include <flJsons.h>
     }
 #else 
     #include <flJson.h>
+    #include <flJsons.h>
 #endif
 
 int main()
 {
     flJson* info = flJsonObject_New();
 
-    flJson* author = flJsonString_New("Flmpx");
-    flJsonObject_Add(info, "author", author);
+    flJsonObject_AddS(info, "author", "Flmpx");
 
     char* str = flJson_Dump(info);
     printf("%s\n", str);
 
     flJson_UnRef(info);
-    flJson_UnRef(author);
     free(str);
 
     return 0;
 }
 ```
   
-运行结果大概是这样  
+运行结果如下    
 ```txt
 {"author":"Flmpx"}
 ```
@@ -42,32 +44,37 @@ int main()
 
 ## 介绍
 ### 文件目录  
-采用的是经典的include和src目录  
+采用的是经典的 `include` 和 `src` 目录  
 
 ```txt
 .
-├── CMakeLists.txt          # CMake构建静态库
+├── CMakeLists.txt          # CML
 ├── README.md               # 简介
 ├── CHANGELOG.md            # 版本变更
+├── LICENSE                 # 开源许可
 ├── docs            
-│   ├── function.md         # 函数文档
+│   ├── function.md         # API文档
 │   ├── develop.md          # 开发文档
-│   └── user.md             # 使用文档
+│   ├── user.md             # 使用文档
+│   └── simple.md           # 便捷API文档
 ├── include
-│   └── flJson.h            # 头文件
+│   ├── flJson.md           # 标准头文件
+│   └── flJson.h            # 便捷函数头文件
 ├── src
-│   ├── flJson.c            # 构建一个Json树的实现代码
-│   ├── flJsonDump.c        # Json树转字符串的实现代码
-│   └── flJsonParse.c       # 字符串转Json树的实现代码
+│   ├── flJson.c            # 构建JSON树的实现代码
+│   ├── flJsons.c           # 便捷函数实现代码
+│   ├── flJsonDump.c        # JSON树转字符串的实现代码
+│   └── flJsonParse.c       # 字符串转JSON树的实现代码
 └── test
     ├── README.md           # 测试相关简介
     ├── grammar             # 语法测试
-    └── speed               # 速度测试
+    ├── speed               # 速度测试
+    └── semantic            # 语义测试
 ```
-### Json
+### JSON
 
-#### Json类型(总共七种)  
-采用每种类型占据一个位(bit)的方式, 在判断flJson类型的时候可以同时判断多种  
+#### JSON类型(总共七种)  
+采用每种类型占据一个 bit 的方式, 在判断JSON类型的时候可以同时判断多种  
 
 ```c
 enum flJsonType {
@@ -76,45 +83,45 @@ enum flJsonType {
     flJsonTypeString        = 1L << 2,          // 字符串型
     flJsonTypeNull          = 1L << 3,          // 空
     flJsonTypeBool          = 1L << 4,          // 布尔型
-    flJsonTypeObject        = 1L << 5,          // 对象
-    flJsonTypeArray         = 1L << 6           // 数组
+    flJsonTypeObject        = 1L << 5,          // 对象型
+    flJsonTypeArray         = 1L << 6           // 数组型
 };
 ```
 
 
-#### Json本体  
-由于直接使用hmfocx, Json中的 `valArray_` 和 `valObject_` 分别来自于 hmfocx 的 `hm_arr` 和 `hm_map`  
-为了不把过多的hmfocx容器的相关实现细节展示出来, 关于数组和对象的内嵌结构体只保留了必要的数据(大小数据和指针)  
+#### JSON本体  
+由于直接使用 hmfocx, JSOn中的 `valArray_` 和 `valObject_` 分别来自于 hmfocx 的 `hm_arr` 和 `hm_map`  
+  
+为了不把过多的 有关 hmfocx 库的相关实现细节展示出来, 数组和对象的内嵌结构体中只保留必要的字段(大小数据和指针)  
 
 ```c
 struct flJson {
-    flJsonType type_;                   // Json的类型标志
+    flJsonType type_;        // json的类型标志
     union {
-        long long valLL_;               // 存整数
-        double valDouble_;              // 存浮点数
-        char* valString_;               // 存字符串指针
-        bool valBool_;                  // 存布尔类型
+        long long valLL_;  
+        double valDouble_;
+        char* valString_;    // 字符串传入时会自动生成副本
+        bool valBool_;
 
-        /* 存数组 */
+        /* 数组型 */
         struct {
-            void** array_;              // 存着Json指针的数组
-            size_t size_;               // 元素数目
-            size_t cap_;                // 容量
+            /* 只需记录各字段的指针即可, hmfocx库会自行处理其他内容 */
+            void** array_;      
+            size_t size_;
+            size_t cap_;
         } valArray_;
 
-        /* 存对象 */
+        /* 对象型 */
         struct {    
-            void* entrys_;              // 存key和json的entry数组
-            int* status_;               // 桶状态信息
-            size_t size_;               // 元素数目
-            size_t cap_;                // 容量
+            void* entrys_;
+            int* status_;
+            size_t size_;
+            size_t cap_;
         } valObject_;
     };
-    size_t refCount_;         // 引用计数, 当为0时即是释放内存时机
+    size_t refCount_;         // 引用计数, 为 0 时即是释放内存时机
 };
 ```
-
-全局有flJson, flJsonObjectIter 和 flJsonArrayIter 这三个结构体, 由于并不需要过度了解结构体内部的字段, 我相信会很容易使用  
 
 ## 构建
 

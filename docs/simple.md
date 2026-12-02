@@ -1,4 +1,4 @@
-# flJson库的便捷函数
+# 便捷API文档
 
 > 注: 该部分函数易用性较好, 但风险和问题排查难度增加
 
@@ -15,10 +15,10 @@ typedef enum flCNT {
     flCNT_ARR               // 数组 -- Array
 } flCNT;
 
-/* Chain Node Type(obj) and Key -- 对象型json节点和key(专用于flJsonChain_Get函数) */
+/* JSON Chain Node Type(obj) and Key -- 对象型JSON节点类型和键(用于 `flJsonChain_Get()` 函数) */
 #define flCNT_OBJ_K(key) flCNT_OBJ, (const char*)(key)
 
-/* Chain Node Type(arr) and Index -- 数组型json节点和index(专用于flJsonChain_Get函数) */
+/* JSON Chain Node Type(arr) and Index -- 数组型JSON节点类型和下标(用于 `flJsonChain_Get()` 函数) */
 #define flCNT_ARR_I(idx) flCNT_ARR, (size_t)(idx)
 
 flJson* flJsonChain_Get(flJson* j, ...);

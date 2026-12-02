@@ -1,43 +1,39 @@
 # 使用文档
-这个文档将会介绍如何使用这个项目中的功能
 
-注: 相关函数见[函数详述](./function.md)  
+> 该文档简要介绍如何使用该库, 相关函数参见[API文档](./function.md)  
 
-## 创建Json树
+## 创建JSON树
 
+> JSON总共七种类型, 基础类型有整型, 字符串型等; 而高级类型有对象型和数组型, 这两种类型可以插入其他类型的JSON    
 
-### 创建不同类型的Json
-Json总共有七种类型, 基础类型有整型, 字符串型等; 而高级类型为对象和数组, 这两种类型可以插入其他类型的Json  
-
-下面以 `创建一个字符串型和整型, 并将其插入到一个对象中` 为例子, 为了简化, 下面的代码不处理异常情况  
+下面以 `创建一个字符串型和整型JSON, 并将其插入到一个对象型JSON中` 为例, 为了简化, 下面代码不处理异常情况  
 
   
-> 创建字符串型和整型
+### 创建字符串型和整型
 
 ```cpp
 flJson* num = flJsonLL_New(666);
 flJson* str = flJsonString_New("#ae33f0")
 ```
 
-> 创建对象
+### 创建对象型
 
 ```cpp
 flJson* obj = flJsonObject_New();
 ```
 
-> 插入到对象中
+### 插入到对象型JSON中
 
 ```cpp
 flJsonObject_Add(obj, "age", num);
 flJsonObject_Add(obj, "color",  str);
 
-
-/* 由于现在不需要使用到这个两个Json, 且对象也接管了, 所以解引掉 */
+/* 由于此时不必使用到 num 和 str 了, 且对象也接管了, 所以可以解引掉 */
 flJson_UnRef(num);
 flJson_UnRef(str);
 ```
 
-> 解引对象
+### 解引对象
 
 ```cpp
 /* 使用完对象之后就可以解引了 */
@@ -45,32 +41,13 @@ flJson_UnRef(obj);
 ```
 
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
 
+## 解析字符串为JSON树
 
+下面以 `解析一段JSON文本, 接着获取每个用户的名字和年龄, 最后打印` 为例子, 和上面的一样, 不处理异常情况   
+   
 
-## 解析字符串
-
-解析字符串有两个函数, 一个是直接解析, 另一个是根据传入的长度进行解析
-
-### 函数声明
-```c
-flJson* flJson_Parse(const char* str);
-
-flJson* flJson_ParseWithLength(const char* str, size_t len);
-```
-
-第一个是根据字符串的长度(c风格字符串)来进行解析  
-第二个是可以指定要解析的字符串长度  
-
-### 例子
-
-**Json文本**  
+### JSON文本
 ```json
 {
     "flmpx" : {
@@ -86,7 +63,8 @@ flJson* flJson_ParseWithLength(const char* str, size_t len);
 }
 ```
 
-**程序**  
+
+### 源代码
 ```c
 #include <flJson.h>
 
@@ -116,7 +94,7 @@ int main()
 }
 ```
 
-**运行结果**  
+### 运行结果  
 ```txt
 Name: flmpx hy
 Age: 19
@@ -125,25 +103,12 @@ Age: 18
 ```
 
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
+## JSON树转化为字符串
 
 
-## Json树转字符串
+下面以 `创建一个对象型JSON, 然后进行序列化操作, 最后打印出字符串` 为例子    
 
-### 函数声明
-
-```c
-char* flJson_Dump(flJson* j);
-```
-
-### 例子
-
-**程序**  
+### 源代码
 ```c
 #include <flJson.h>
 
@@ -168,22 +133,15 @@ int main()
 }
 ```
 
-**运行结果**  
+### 运行结果
 ```txt
 {"age":19,"name":"Flmpx"}
 ```
 
-<br>
-<br>
-<br>
-<br>
-<br>
-<br>
-
 
 ## 迭代
 
-库提供了对数组和对象类型的Json进行迭代的功能  
+库提供了对数组型和对象型JSON进行迭代的功能  
 使用迭代器的一般流程是:  
 - 初始化迭代器
 - 判断当前迭代器索引是否有效
@@ -192,7 +150,7 @@ int main()
 
 ### 数组迭代
 
-**程序**  
+#### 源代码
 ```c
 #include <flJson.h>
 
@@ -226,8 +184,7 @@ int main()
 }
 ```
 
-**运行结果**
-
+#### 运行结果
 ```txt
 0 10 20 30 40 50 60 70 80 90
 ```
@@ -235,7 +192,7 @@ int main()
 
 ### 对象迭代
 
-**程序**  
+#### 程序
 ```c
 #include <flJson.h>
 
@@ -270,8 +227,7 @@ int main()
 }
 ```
 
-**运行结果**
-
+#### 运行结果
 ```txt
 key: age, val: none
 key: name, val: Flmpx
