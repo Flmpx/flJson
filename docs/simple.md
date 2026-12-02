@@ -105,3 +105,41 @@ void printMax(flJson* root) {
 ```
 
 这种写法是不是比传统的写法要更简洁和清晰呢? 但是代价就是必须按照这个格式写, 很容易出现问题   
+
+
+
+## Add函数
+
+| 符号 | 对应类型 |
+| --- | --- |
+| `N` | `null` |
+| `L` | `long long` |
+| `S` | `string` |
+| `D` | `double` |
+| `B` | `boolean` |
+
+
+### 向数组中直接插入基础类型的JSON
+
+```c
+extern flRet flJsonArray_AddN(flJson* ja, size_t idx);
+extern flRet flJsonArray_AddL(flJson* ja, long long l, size_t idx);
+extern flRet flJsonArray_AddS(flJson* ja, const char* s, size_t idx);
+extern flRet flJsonArray_AddD(flJson* ja, double d, size_t idx);
+extern flRet flJsonArray_AddB(flJson* ja, bool b, size_t idx);
+```
+
+### 向对象中直接插入基础类型的JSON
+
+```c
+extern flRet flJsonObject_AddN(flJson* jo, const char* key);
+extern flRet flJsonObject_AddL(flJson* jo, const char* key, long long l);
+extern flRet flJsonObject_AddS(flJson* jo, const char* key, const char* s);
+extern flRet flJsonObject_AddD(flJson* jo, const char* key, double d);
+extern flRet flJsonObject_AddB(flJson* jo, const char* key, bool b);
+```
+
+>  [!Note]
+>  使用上面的函数相当于减少了创建基础类型JSON和处理错误的过程  
+>  其返回类型与对应的 `Add()` 函数一致  
+> 

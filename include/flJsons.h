@@ -26,4 +26,17 @@ extern flJson* flJsonChain_Get(flJson* j, ...);
 
 
 
+extern flRet flJsonArray_AddN(flJson* ja, size_t idx);
+extern flRet flJsonArray_AddL(flJson* ja, long long l, size_t idx);
+extern flRet flJsonArray_AddS(flJson* ja, const char* s, size_t idx);
+extern flRet flJsonArray_AddD(flJson* ja, double d, size_t idx);
+extern flRet flJsonArray_AddB(flJson* ja, bool b, size_t idx);
+
+
+extern flRet flJsonObject_AddN(flJson* jo, const char* key);
+extern flRet flJsonObject_AddL(flJson* jo, const char* key, long long l);
+extern flRet flJsonObject_AddS(flJson* jo, const char* key, const char* s);
+extern flRet flJsonObject_AddD(flJson* jo, const char* key, double d);
+extern flRet flJsonObject_AddB(flJson* jo, const char* key, bool b);
+
 #endif
