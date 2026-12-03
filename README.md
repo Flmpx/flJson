@@ -146,7 +146,7 @@ FetchContent_MakeAvailable(flJson)
 target_link_libraries(your_executable PRIVATE flJson)
 ```
 
-然后就是最常见的CMake构建流程了  
+接下来执行 CMake 的构建命令即可    
 
 ```shell
 # 创建build文件夹
@@ -156,7 +156,7 @@ mkdir build
 cd build
 
 # CMake构建
-cmake ..        # 如果要使用ssh进行拉取flJson所依赖的库, 开启选项 FLJSON_USE_SSH_FOR_GIT
+cmake ..        # 如果要使用ssh进行拉取flJson所依赖的库, 开启选项 FLJSON_USE_SSH_GET_DEPEND
 
 # 执行Makefile文件
 make

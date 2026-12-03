@@ -10,6 +10,8 @@
     - `flJsonObject_Add*()`
     - `flJsonArray_Add*()`
 
+### Changed
+- 使用ssh来拉取依赖库的cmake选项从 `FLJSON_USE_SSH_FOR_GIT` 改成 `FLJSON_USE_SSH_GET_DEPEND`  
 
 ## [0.2.1] - 2026-10-09
 
