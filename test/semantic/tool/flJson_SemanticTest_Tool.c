@@ -21,13 +21,13 @@ int FLJSON_SEMANTICTEST_CHECK_SUC_CNT  = 0;
 
 /**
  * 加载json文件  
- * json文件路径必须是基于test/speed目录下的  
+ * json文件路径必须是基于/test/speed目录下的  
  * 字符串是动态分配的, 需要手动释放
  * 若分配失败, 返回 `NULL`
  */
 char* LOAD_FILE(const char* json_dir) {
     /* 由于路径问题, 所有需要修改文件路径 */
-    size_t head_dir_len = strlen(SOURCE_HEAD_PATH);       // SOURCE_HEAD_PATH 是当前整个项目的test/grammar/文件夹的绝对路径
+    size_t head_dir_len = strlen(SOURCE_HEAD_PATH);       // SOURCE_HEAD_PATH 是当前整个项目的 `/test/grammar/` 文件夹的绝对路径
     size_t json_dir_len = strlen(json_dir);
     char real_dir[head_dir_len + json_dir_len + 1];
     sprintf(real_dir,  SOURCE_HEAD_PATH "%s", json_dir);

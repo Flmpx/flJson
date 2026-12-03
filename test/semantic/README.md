@@ -1,4 +1,4 @@
-# Json语义测试
+# JSON语义测试
 
 
 ## 介绍
@@ -23,7 +23,7 @@
 
 #### 例子
 
-假设解析在 `test/semantic/me/` 目录下的 `me.json` 文件 (内容为 `12`)  
+假设解析在 `/test/semantic/me/` 目录下的 `me.json` 文件 (内容为 `12`)  
 
 ```c
 static void SEMANTICTEST_FROM_me() {
@@ -48,12 +48,15 @@ int main()
 ```
 
 
-## 如何运行速度测试
-将项目根目录最为工作目录, 然后输入下面的命令  
+## 如何运行语义测试
+将项目根目录设为工作目录, 然后输入下面的命令  
 ```shell
 mkdir build
 cd build
-cmake -DFLJSON_BUILD_TEST=ON -DFLJSON_SEMANTIC_TEST=ON ..        # BUILD_TEST选项由于开启测试, SEMANTIC_TEST用于开启语义测试
+
+# FLJSON_BUILD_TEST 用于开启测试, FLJSON_SEMANTIC_TEST 用于开启语义测试
+cmake -DFLJSON_BUILD_TEST=ON -DFLJSON_SEMANTIC_TEST=ON ..
+
 make
 ctest -V
 ```

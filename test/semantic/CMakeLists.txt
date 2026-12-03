@@ -13,15 +13,15 @@ set(${flJSON_TARGET}_TOOL_SRC ${CMAKE_CURRENT_SOURCE_DIR}/tool/${flJSON_TARGET}_
 
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
 
-# 在flJsontest.c文件中些的目录都必须是基于flJson/test/semantic/目录的
+# 在 `flJson_SemanticTest.c` 文件中些的目录都必须是基于 `/test/semantic/` 目录的
 set(${flJSON_TARGET}_DATA_SRC_DIR ${CMAKE_CURRENT_SOURCE_DIR})
 
 add_executable(${flJSON_TARGET}_Exe "${${flJSON_TARGET}_SRC}" "${${flJSON_TARGET}_TOOL_SRC}")
 
-# 直接使用flJson
+# 直接使用flJson库
 target_link_libraries(${flJSON_TARGET}_Exe PRIVATE flJson)
 
-# SOURCE_HEAD_PATH 宏为当前flJson/test/semantic/目录的绝对路径
+# SOURCE_HEAD_PATH 宏为当前 `/test/semantic/` 目录的绝对路径
 target_compile_definitions(${flJSON_TARGET}_Exe PRIVATE SOURCE_HEAD_PATH="${${flJSON_TARGET}_DATA_SRC_DIR}/")
 
 # 测试

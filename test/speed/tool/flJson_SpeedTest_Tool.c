@@ -55,7 +55,7 @@ static void PRINT_SPEED_RESULT(double timeDiff, size_t fileSize, size_t runCount
 
 static char* COPY_FILE_TO_FILE(const char* json_dir) {
     /* 由于路径问题, 所有需要修改文件路径 */
-    size_t head_dir_len = strlen(SOURCE_HEAD_PATH);       // SOURCE_HEAD_PATH 是当前整个项目的test/speed文件夹的绝对路径
+    size_t head_dir_len = strlen(SOURCE_HEAD_PATH);       // SOURCE_HEAD_PATH 是当前整个项目的 `/test/speed` 文件夹的绝对路径
     size_t json_dir_len = strlen(json_dir);
     char real_dir[head_dir_len + json_dir_len + 1];
     sprintf(real_dir,  SOURCE_HEAD_PATH "%s", json_dir);
@@ -83,7 +83,7 @@ static char* COPY_FILE_TO_FILE(const char* json_dir) {
     return json_str;
 }
 
-/* 测试解析速度, 路径必须是基于test/speed目录下的, parse_cnt是需要解析的次数 */
+/* 测试解析速度, 路径必须是基于 `/test/speed` 目录下的, parse_cnt 是需要解析的次数 */
 void FLJSON_SPEEDTEST_PARSE(const char* json_dir, size_t parse_cnt) {
 
     /* 解析json字符串 */
@@ -109,7 +109,7 @@ void FLJSON_SPEEDTEST_PARSE(const char* json_dir, size_t parse_cnt) {
 }
 
 
-/* 测试序列化速度, 路径必须是基于test/speed目录下的, dump_cnt是需要解析的次数 */
+/* 测试序列化速度, 路径必须是基于 `/test/speed` 目录下的, dump_cnt是需要解析的次数 */
 void FLJSON_SPEEDTEST_DUMP(const char* json_dir, size_t dump_cnt) {
 
     /* 解析json字符串 */

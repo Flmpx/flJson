@@ -1,7 +1,7 @@
-# Json语法测试
+# JSON语法测试
 
 >  [!Note]
->  这里使用的测试文件有来源于[JSONTestSuite](https://github.com/nst/JSONTestSuite)项目中 `test_parsing/` 目录下的Json文件, 使用[MIT许可证](https://github.com/nst/JSONTestSuite/blob/master/LICENSE)进行开发
+>  这里使用的测试文件有来源于 [JSONTestSuite](https://github.com/nst/JSONTestSuite) 项目中 `test_parsing/` 目录下的 json 文件, 使用[MIT许可证](https://github.com/nst/JSONTestSuite/blob/master/LICENSE)进行开发
 
 
 ## 介绍
@@ -28,12 +28,12 @@
 **注:** `FL_YES` 和 `FL_NO` 是提供的两个枚举, 分别代表预期是正确和错误的
 
 #### 例子
-假设解析在 `test/grammar/me/` 目录下的 `me.json` 文件, 假设预期是正确的  
+假设解析在 `/test/grammar/me/` 目录下的 `me.json` 文件, 假设预期是正确的  
 
 ```c
 
 static void GRAMMARTEST_FROM_me() {
-    /* 基于test/grammar/路径来说, json的路径就是me/me.json */
+    /* 基于 `/test/grammar/` 路径来说, json的路径就是 `me/me.json` */
     const char* json_dir = "me/me.json";
     FLJSON_GRAMMARTEST(FL_YES, json_dir);    
 } 
@@ -48,11 +48,14 @@ int main()
 ```
 
 ## 如何运行语法测试
-将项目根目录最为工作目录, 然后输入下面的命令  
+将项目根目录设为工作目录, 然后输入下面的命令  
 ```shell
 mkdir build
 cd build
-cmake -DFLJSON_BUILD_TEST=ON -DFLJSON_GRAMMAR_TEST=ON ..        # BUILD_TEST选项由于开启测试, GRAMMAR_TEST用于开启语法测试
+
+# FLJSON_BUILD_TEST 用于开启测试, FLJSON_GRAMMAR_TEST 用于开启语法测试
+cmake -DFLJSON_BUILD_TEST=ON -DFLJSON_GRAMMAR_TEST=ON ..
+
 make
 ctest -V
 ```

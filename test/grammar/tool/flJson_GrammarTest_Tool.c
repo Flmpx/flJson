@@ -57,11 +57,11 @@ static void PRINT_CHECK_RESULT(FL_TAG expect, FL_TAG real, const char* json_dir)
     printf(COLOR_RESET);
 }
 
-/* 对json进行语法测试, json文件路径必须是基于test/grammar目录下的 */
+/* 对json进行语法测试, json文件路径必须是基于 `/test/grammar` 目录下的 */
 void FLJSON_GRAMMARTEST(FL_TAG expect, const char* json_dir) {
 
     /* 由于路径问题, 所有需要修改文件路径 */
-    size_t head_dir_len = strlen(SOURCE_HEAD_PATH);       // SOURCE_HEAD_PATH 是当前整个项目的test/grammar/文件夹的绝对路径
+    size_t head_dir_len = strlen(SOURCE_HEAD_PATH);       // SOURCE_HEAD_PATH 是当前整个项目的 `/test/grammar/` 文件夹的绝对路径
     size_t json_dir_len = strlen(json_dir);
     char real_dir[head_dir_len + json_dir_len + 1];
     sprintf(real_dir,  SOURCE_HEAD_PATH "%s", json_dir);
