@@ -68,13 +68,12 @@ int main()
 
 ## 如何运行速度测试
 将项目根目录设为工作目录, 然后输入下面的命令  
+
 ```shell
-mkdir build
-cd build
-
 # FLJSON_BUILD_TEST 用于开启测试, FLJSON_SPEED_TEST 用于开启速度测试
-cmake -DFLJSON_BUILD_TEST=ON -DFLJSON_SPEED_TEST=ON ..   
+cmake -B build -S . -DFLJSON_BUILD_TEST=ON -DFLJSON_SPEED_TEST=ON
 
-make
-ctest -V
+cmake --build build
+
+cd build && ctest -V
 ```

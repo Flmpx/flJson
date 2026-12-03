@@ -49,15 +49,14 @@ int main()
 
 ## 如何运行语法测试
 将项目根目录设为工作目录, 然后输入下面的命令  
+
 ```shell
-mkdir build
-cd build
-
 # FLJSON_BUILD_TEST 用于开启测试, FLJSON_GRAMMAR_TEST 用于开启语法测试
-cmake -DFLJSON_BUILD_TEST=ON -DFLJSON_GRAMMAR_TEST=ON ..
+cmake -B build -S . -DFLJSON_BUILD_TEST=ON -DFLJSON_GRAMMAR_TEST=ON
 
-make
-ctest -V
+cmake --build build
+
+cd build && ctest -V
 ```
 
 

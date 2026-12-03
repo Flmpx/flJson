@@ -50,13 +50,12 @@ int main()
 
 ## 如何运行语义测试
 将项目根目录设为工作目录, 然后输入下面的命令  
+
 ```shell
-mkdir build
-cd build
-
 # FLJSON_BUILD_TEST 用于开启测试, FLJSON_SEMANTIC_TEST 用于开启语义测试
-cmake -DFLJSON_BUILD_TEST=ON -DFLJSON_SEMANTIC_TEST=ON ..
+cmake -B build -S . -DFLJSON_BUILD_TEST=ON -DFLJSON_SEMANTIC_TEST=ON
 
-make
-ctest -V
+cmake --build build
+
+cd build && ctest -V
 ```
