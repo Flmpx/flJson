@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-04
+
 ### Added
 - 增加获取指定JSON链中的最后一个节点的函数 -- `flJsonChain_Get()`
 - 增加直接在对象或数组中添加基础类型(null, string 等)的JSON的函数, 具体见 [便捷函数文档](docs/simple.md#Add函数)
