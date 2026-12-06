@@ -2,14 +2,6 @@ cmake_minimum_required(VERSION 3.28.3)
 
 project(flJson)
 
-option(FLJSON_USE_SSH_GET_DEPEND OFF)
-
-if (FLJSON_USE_SSH_GET_DEPEND)
-    set(FLJSON_DEPEND_LINK "git@github.com:Flmpx/hmfocx.git")
-else()
-    set(FLJSON_DEPEND_LINK "https://github.com/Flmpx/hmfocx.git")
-endif()
-
 # 拉取hmfocx库
 include(FetchContent)
 
@@ -18,7 +10,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 FetchContent_Declare(
     hmfocx
-    GIT_REPOSITORY ${FLJSON_DEPEND_LINK}
+    GIT_REPOSITORY https://github.com/Flmpx/hmfocx.git
     GIT_TAG v0.16.0
 )
 

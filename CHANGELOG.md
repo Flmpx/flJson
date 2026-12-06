@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Changed
+- 取消使用CMake的选项来选择拉取依赖库的方式, 使用 git 命令来设置, 具体见 [README.md](./README.md)
+
+
 ## [0.3.0] - 2026-12-04
 
 ### Added

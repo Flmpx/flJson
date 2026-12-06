@@ -156,5 +156,15 @@ cmake -B build -S .
 cmake --build build 
 ```
 
-> 注: 若要使用ssh进行拉取flJson所依赖的库, 配置CMake时开启选项 `FLJSON_USE_SSH_GET_DEPEND`
+若要使用 `ssh` 来拉取该项目所依赖的库, 在配置和构建之前, 输入下面的 `git` 命令  
+
+```bash
+git config --global url."git@github.com:".insteadOf "https://github.com/"
+```
+
+若要去除, 输入下面的命令  
+
+```bash
+git config --global --unset url."git@github.com:".insteadOf
+```
 
