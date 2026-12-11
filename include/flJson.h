@@ -84,7 +84,7 @@ typedef struct flJsonArrayIter {
 
 /* JSON类型的判断 */
 
-extern bool flJson_CheckType(flJson* j, flJsonType type);
+extern bool flJson_CheckType(const flJson* j, flJsonType type);
 
 /* 空JSON的相关操作函数 */
 
@@ -113,12 +113,12 @@ extern char* flJsonString_Get(flJson* js);
 /* 数组型JSON的相关操作函数 */
 
 extern flJson* flJsonArray_New();
-extern size_t flJsonArray_Size(flJson* ja);
+extern size_t flJsonArray_Size(const flJson* ja);
 extern flRet flJsonArray_Add(flJson* ja, flJson* j, size_t idx);
 extern flJson* flJsonArray_Get(flJson* ja, size_t idx);
 extern flRet flJsonArray_Del(flJson* ja, size_t idx);
 
-extern void flJsonArrayIter_Init(flJsonArrayIter* jai, flJson* ja);
+extern void flJsonArrayIter_Init(flJsonArrayIter* jai, const flJson* ja);
 extern bool flJsonArrayIter_HasCur(flJsonArrayIter* jai);
 extern flJson* flJsonArrayIter_Cur(flJsonArrayIter* jai);
 extern void flJsonArrayIter_MoveNext(flJsonArrayIter* jai);
@@ -126,12 +126,12 @@ extern void flJsonArrayIter_MoveNext(flJsonArrayIter* jai);
 /* 对象型JSON的相关操作函数 */
 
 extern flJson* flJsonObject_New();
-extern size_t flJsonObject_Size(flJson* jo);
+extern size_t flJsonObject_Size(const flJson* jo);
 extern flRet flJsonObject_Add(flJson* jo, const char* key, flJson* j);
 extern flJson* flJsonObject_Get(flJson* jo, const char* key);
 extern flRet flJsonObject_Del(flJson* jo, const char* key);
 
-extern void flJsonObjectIter_Init(flJsonObjectIter* joi, flJson* jo);
+extern void flJsonObjectIter_Init(flJsonObjectIter* joi, const flJson* jo);
 extern bool flJsonObjectIter_HasCur(flJsonObjectIter* joi);
 extern flJson* flJsonObjectIter_CurVal(flJsonObjectIter* joi);
 extern const char* flJsonObjectIter_CurKey(flJsonObjectIter* joi);
@@ -149,6 +149,6 @@ extern flJson* flJson_ParseWithLength(const char* str, size_t len);
 
 /* JSON树 --> 字符串 */
 
-extern char* flJson_Dump(flJson* j);
+extern char* flJson_Dump(const flJson* j);
 
 #endif

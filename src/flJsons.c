@@ -1,3 +1,9 @@
+/*
+ * Copyright (c) 2026 Flmpx
+ * Licensed under MIT (see LICENSE).
+ */
+
+
 #include "../include/flJsons.h"
 #include <stdarg.h>
 

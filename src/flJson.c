@@ -86,7 +86,7 @@ static inline void hm_map_iterToflObjectIter_(hm_map_iter* mi, flJsonObjectIter*
  * 
  * @return - 若类型不匹配, 返回 false
  */
-bool flJson_CheckType(flJson* j, flJsonType type) {
+bool flJson_CheckType(const flJson* j, flJsonType type) {
     assert(j != NULL);
 
     return j->type_ & type;
@@ -283,7 +283,7 @@ flJson* flJsonArray_New() {
  * 
  * @return - 若类型不对, 返回 0
  */
-size_t flJsonArray_Size(flJson* ja) {
+size_t flJsonArray_Size(const flJson* ja) {
     assert(ja != NULL);
 
     if (!flJson_CheckType(ja, flJsonTypeArray)) {
@@ -388,7 +388,7 @@ flJson* flJsonArray_Get(flJson* ja, size_t idx) {
 /**
  * 初始化数组型JSON迭代器
  */
-void flJsonArrayIter_Init(flJsonArrayIter* jai, flJson* ja) {
+void flJsonArrayIter_Init(flJsonArrayIter* jai, const flJson* ja) {
     assert(jai != NULL);
     assert(ja != NULL);
 
@@ -462,7 +462,7 @@ flJson* flJsonObject_New() {
  * 
  * @return - 若类型不对, 返回 0
  */
-size_t flJsonObject_Size(flJson* jo) {
+size_t flJsonObject_Size(const flJson* jo) {
     assert(jo != NULL);
 
     if (!flJson_CheckType(jo, flJsonTypeObject)) {
@@ -586,7 +586,7 @@ flJson* flJsonObject_Get(flJson* jo, const char* key) {
 /**
  * 初始化对象型JSON迭代器
  */
-void flJsonObjectIter_Init(flJsonObjectIter* joi, flJson* jo) {
+void flJsonObjectIter_Init(flJsonObjectIter* joi, const flJson* jo) {
     assert(joi != NULL);
     assert(jo != NULL);
 

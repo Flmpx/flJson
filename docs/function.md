@@ -6,7 +6,7 @@
 ## JSON类型的判断
 
 ```c
-bool flJson_CheckType(flJson* j, flJsonType type);
+bool flJson_CheckType(const flJson* j, flJsonType type);
 ```
 
 由于JSON的每种类型单独占一个bit, 理论上是可以一次判断多种的, 但该用法似乎没有用处  
@@ -75,13 +75,13 @@ Get函数返回的是字符串, 而不是字符串指针, 这和上面两个不�
 ```c
 /* 普通操作 */
 flJson* flJsonArray_New();
-size_t flJsonArray_Size(flJson* ja);
+size_t flJsonArray_Size(const flJson* ja);
 flRet flJsonArray_Add(flJson* ja, flJson* j, size_t idx);
 flJson* flJsonArray_Get(flJson* ja, size_t idx);
 flRet flJsonArray_Del(flJson* ja, size_t idx);
 
 /* 迭代 */
-void flJsonArrayIter_Init(flJsonArrayIter* jai, flJson* ja);
+void flJsonArrayIter_Init(flJsonArrayIter* jai, const flJson* ja);
 bool flJsonArrayIter_HasCur(flJsonArrayIter* jai);
 flJson* flJsonArrayIter_Cur(flJsonArrayIter* jai);
 void flJsonArrayIter_MoveNext(flJsonArrayIter* jai);
@@ -98,13 +98,13 @@ void flJsonArrayIter_MoveNext(flJsonArrayIter* jai);
 ```c
 /* 普通操作 */
 flJson* flJsonObject_New();
-size_t flJsonObject_Size(flJson* jo);
+size_t flJsonObject_Size(const flJson* jo);
 flRet flJsonObject_Add(flJson* jo, const char* key, flJson* j);
 flJson* flJsonObject_Get(flJson* jo, const char* key);
 flRet flJsonObject_Del(flJson* jo, const char* key);
 
 /* 迭代 */
-void flJsonObjectIter_Init(flJsonObjectIter* joi, flJson* jo);
+void flJsonObjectIter_Init(flJsonObjectIter* joi, const flJson* jo);
 bool flJsonObjectIter_HasCur(flJsonObjectIter* joi);
 flJson* flJsonObjectIter_CurVal(flJsonObjectIter* joi);
 const char* flJsonObjectIter_CurKey(flJsonObjectIter* joi);
@@ -149,7 +149,7 @@ flJson* flJson_ParseWithLength(const char* str, size_t len);
 ## JSON树 --> 字符串
 
 ```c
-char* flJson_Dump(flJson* j);
+char* flJson_Dump(const flJson* j);
 ```
 转字符串函数具有递归深度限制, 无法转化过深的JSON树, 否则返回 `NULL`     
 返回的字符串是动态分配的, 需要通过 `free()` 函数进行释放  
