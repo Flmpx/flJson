@@ -19,20 +19,22 @@ jobs:
         submodules: recursive
 
     - name: Configure CMake
+      working-directory: ${{github.workspace}}
       # FLJSON_BUILD_TEST 用于开启测试, FLJSON_GRAMMAR_TEST 用于开启语法测试
       run: |
-          cmake -B ${{github.workspace}}/bin \
+          cmake -B ${{github.workspace}}/build \
           -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=gcc \
           -DFLJSON_BUILD_TEST=ON -DFLJSON_GRAMMAR_TEST=ON    
 
     - name: Build       
+      working-directory: ${{github.workspace}}
       run:  |
-          cmake --build ${{github.workspace}}/bin \
+          cmake --build ${{github.workspace}}/build \
           --config Debug \
           --target flJson_GrammarTest_Exe 
 
     - name: RUN GRAMMAR TEST
-      working-directory: ${{github.workspace}}/bin
+      working-directory: ${{github.workspace}}/build
       # 需要展示详情
       run: ctest -R flJson_GrammarTest_Exe -V                
 
@@ -49,21 +51,23 @@ jobs:
         submodules: recursive
 
     - name: Configure CMake
+      working-directory: ${{github.workspace}}
       # FLJSON_BUILD_TEST 用于开启测试, FLJSON_SPEED_TEST 用于开启速度测试
       run: | 
-          cmake -B ${{github.workspace}}/bin \
+          cmake -B ${{github.workspace}}/build \
           -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=gcc \
           -DFLJSON_BUILD_TEST=ON -DFLJSON_SPEED_TEST=ON    
           
 
     - name: Build       
+      working-directory: ${{github.workspace}}
       run: |
-          cmake --build ${{github.workspace}}/bin \
+          cmake --build ${{github.workspace}}/build \
           --config Release \
           --target flJson_SpeedTest_Exe 
 
     - name: RUN SPEED TEST
-      working-directory: ${{github.workspace}}/bin
+      working-directory: ${{github.workspace}}/build
       # 需要展示详情
       run: ctest -R flJson_SpeedTest_Exe -V        
 
@@ -80,19 +84,21 @@ jobs:
         submodules: recursive
 
     - name: Configure CMake
+      working-directory: ${{github.workspace}}
       # FLJSON_BUILD_TEST 用于开启测试, FLJSON_SEMANTIC_TEST 用于开启语义测试
       run: |
-          cmake -B ${{github.workspace}}/bin \
+          cmake -B ${{github.workspace}}/build \
           -DCMAKE_BUILD_TYPE=Debug -DCMAKE_C_COMPILER=gcc \
           -DFLJSON_BUILD_TEST=ON -DFLJSON_SEMANTIC_TEST=ON    
 
     - name: Build       
+      working-directory: ${{github.workspace}}
       run: |
-          cmake --build ${{github.workspace}}/bin \
+          cmake --build ${{github.workspace}}/build \
           --config Debug \
           --target flJson_SemanticTest_Exe 
 
     - name: RUN SEMANTIC TEST
-      working-directory: ${{github.workspace}}/bin
+      working-directory: ${{github.workspace}}/build
       # 需要展示详情
       run: ctest -R flJson_SemanticTest_Exe -V        
