@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-15
+
 ### Changed
 - 取消使用CMake的选项来选择拉取依赖库的方式, 使用 git 命令来设置, 具体见 [README.md](./README.md)
 - 部分函数的指针参数增加 `const` 
